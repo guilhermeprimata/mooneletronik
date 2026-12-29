@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build MOON ELETRONIK (4-IN-1) Firmware for M-VAVE FM-1 (build/mooneletronik.fwsc, FM-1_722)
+# Build MOON ELETRONIK (4-IN-1) Firmware for M-VAVE FM-1 (build/mooneletronik.fwsc, FM-1_741)
 set -e
 
 TC="${JIELI_TOOLCHAIN:?JIELI_TOOLCHAIN must point at the JieLi Linux x86-64 toolchain}"
@@ -113,8 +113,8 @@ $CC -Os -ffunction-sections -fno-builtin -DLDR_SLOT_SWITCH=1 -Wall -Wno-unused-f
 "$TC/common/bin/objcopy" -O binary -j .text "$OUT/loader.elf" "$OUT/loader.bin"
 python3 "$ROOT/tools/pack_ota.py" "$OUT/loader.bin" "$OUT/ota.bin"
 
-echo "[6/6] Packaging build/mooneletronik.fwsc (FM-1_722)..."
-AC79_SDK="$SDK" python3 "$BSP/tools/fm1pkg.py" "$OUT/mooneletronik.bin" "$OUT/ota.bin" "$ROOT/build/mooneletronik.fwsc" --product FM-1_722
+echo "[6/6] Packaging build/mooneletronik.fwsc (FM-1_741)..."
+AC79_SDK="$SDK" python3 "$BSP/tools/fm1pkg.py" "$OUT/mooneletronik.bin" "$OUT/ota.bin" "$ROOT/build/mooneletronik.fwsc" --product FM-1_741
 cp "$OUT/mooneletronik.bin" "$ROOT/build/mooneletronik.bin"
 (cd "$ROOT/build" && sha256sum mooneletronik.fwsc > mooneletronik.fwsc.sha256)
 echo "Done: $ROOT/build/mooneletronik.fwsc"
